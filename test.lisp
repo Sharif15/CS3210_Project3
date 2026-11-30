@@ -350,3 +350,29 @@
             original
             '(4 1 3 2)
             original))
+
+;;; 7. STUDENT COURSE ANALYZER
+
+(FORMAT t "~%~a~%" "========== STUDENT COURSE ANALYZER TESTS ==========")
+
+;; 7.b: student-average - Tests (4 total)
+
+(run-test "student-average - Exact Fraction"
+          '(((101 (1 85) (2 90) (3 78))) 101)
+          253/3
+          (student-average '((101 (1 85) (2 90) (3 78))) 101))
+
+(run-test "student-average - Second Student"
+          '(((101 (1 70)) (102 (1 92) (3 88))) 102)
+          90
+          (student-average '((101 (1 70)) (102 (1 92) (3 88))) 102))
+
+(run-test "student-average - Single Course"
+          '(((103 (2 75))) 103)
+          75
+          (student-average '((103 (2 75))) 103))
+
+(run-test "student-average - All 0 Grades"
+          '(((104 (1 0) (2 0))) 104)
+           0
+          (student-average '((104 (1 0) (2 0))) 104))

@@ -215,3 +215,23 @@
                  
     (sort-helper lst))
 )
+
+;;; 7. STUDENT COURSE ANALYZER
+
+;; 7.b: student-average
+(DEFUN student-average (students student-id)
+    ;; Returns the average grade for the specified student.
+    (LABELS ((find-courses (remaining)
+               ; If the first record matches, return its course and grade
+               (IF (EQUAL (FIRST (CAR remaining)) student-id)
+                   (CDR (CAR remaining))
+                   (find-courses (CDR remaining))))
+           (sum-grades (courses)
+             ; Base Case: An empty list of courses has a sum of 0
+             (IF (EQUAL courses NIL)
+                 0
+                 (+ (SECOND (CAR courses))
+                    (sum-grades (CDR courses))))))
+      (LET ((courses (find-courses students)))
+        (/ (sum-grades courses) (LENGTH courses))))
+)
