@@ -545,6 +545,23 @@
 
 (FORMAT t "~%~a~%" "========== STUDENT COURSE ANALYZER TESTS ==========")
 
+;;; 7.a: get-student-courses
+
+(run-test "get-student-courses - First Student"
+          '(students 101)
+          '(1 2 3)
+          (get-student-courses students 101))
+
+(run-test "get-student-courses - Second Student"
+          '(students 102)
+          '(1 3)
+          (get-student-courses students 102))
+
+(run-test "get-student-courses - Student Does Not Exist"
+          '(students 999)
+          NIL
+          (get-student-courses students 999))
+
 ;; 7.b: student-average - Tests (4 total)
 
 (run-test "student-average - Exact Fraction"
@@ -566,3 +583,20 @@
           '(((104 (1 0) (2 0))) 104)
            0
           (student-average '((104 (1 0) (2 0))) 104))
+
+;;; 7.c: common-courses
+
+(run-test "common-courses - Students 101 and 104"
+          '(students 101 104)
+          '(1 2)
+          (common-courses students 101 104))
+
+(run-test "common-courses - Students 102 and 103"
+          '(students 102 103)
+          '(3)
+          (common-courses students 102 103))
+
+(run-test "common-courses - Students 102 and 104"
+          '(students 102 104)
+          '(1)
+          (common-courses students 102 104))
