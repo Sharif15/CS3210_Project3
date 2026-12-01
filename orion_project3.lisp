@@ -43,7 +43,7 @@
     (COND 
         ((null set-1) NIL)
         ((set-member set-2 (CAR set-1))
-            (CONS (CAR set-1))
+            (CONS (CAR set-1)
                 (set-intersection (CDR set-1) set-2)
         )
 
@@ -302,6 +302,38 @@
 
 ;;; 7. STUDENT COURSE ANALYZER
 
+
+
+;; 7.a: get-student-courses
+(DEFUN get-student-courses (students student-id)
+    ;; Finds the student and returns the course IDs they are enrolled in.
+    (LABELS
+        ((find-student (remaining)
+           (COND
+               ;; Base Case: No more students means the student was not found.
+               ((EQUAL remaining NIL) NIL)
+
+               ;; If the student ID matches, extract their course IDs.
+               ((EQUAL (FIRST (CAR remaining)) student-id)
+                (extract-course-ids (CDR (CAR remaining))))
+
+               ;; Otherwise, search the remaining student records.
+               (T (find-student (CDR remaining)))))
+
+         (extract-course-ids (courses)
+           (COND
+               ;; Base Case: No more courses to extract.
+               ((EQUAL courses NIL) NIL)
+
+               ;; Add the current course ID and process the remaining courses.
+               (T
+                (CONS (FIRST (CAR courses))
+                      (extract-course-ids (CDR courses)))))))
+
+        (find-student students))
+)
+
+
 ;; 7.b: student-average
 (DEFUN student-average (students student-id)
     ;; Returns the average grade for the specified student.
@@ -318,4 +350,16 @@
                     (sum-grades (CDR courses))))))
       (LET ((courses (find-courses students)))
         (/ (sum-grades courses) (LENGTH courses))))
+
+
+
+;; 7.c: common-courses
+(DEFUN common-courses (students student-1 student-2)
+    ;; Finds the courses shared by two students.
+    ;; Uses set-intersection to preserve the first student's course order.
+    (set-intersection
+        (get-student-courses students student-1)
+        (get-student-courses students student-2))
+)
+
 )
