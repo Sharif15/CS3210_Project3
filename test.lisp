@@ -13,6 +13,196 @@
                 "FAIL"))
 )
 
+;;; 3. SET OPERATIONS
+
+(FORMAT T "~%~a~%" "========== SET OPERATIONS TESTS ==========")
+
+;; 3.a: set-member - Tests (6 total)
+
+(run-test "set-member - Element Exists"
+    '((1 2 3) 2)
+    T
+    (set-member '(1 2 3) 2)
+)
+
+(run-test "set-member - Element Does Not Exists"
+    '((1 2 3) 5)
+    NIL
+    (set-member '(1 2 3) 5)
+)
+
+(run-test "set-member - Empty Set"
+    '(() 1)
+    NIL
+    (set-member '() 1)
+)
+
+(run-test "set-member - First Element"
+    '((1 2 3) 1)
+    T
+    (set-member '(1 2 3) 1)
+)
+
+(run-test "set-member - Last Element"
+    '((1 2 3) 3)
+    T
+    (set-member '(1 2 3) 3)
+)
+
+(run-test "set-member - Single Element"
+    '((5) 5)
+    T
+    (set-member '(5) 5)
+)
+
+;; 3.b: set-union - Tests (6 total)
+(run-test "set-union - Overlapping Sets"
+    '((1 2) (2 3))
+    '(1 2 3)
+    (set-union '(1 2) '(2 3))
+)
+
+(run-test "set-union - No Overlapping Elements"
+    '((1 3) (2 4))
+    '(1 3 2 4)
+    (set-union '(1 3) '(2 4))
+)
+
+(run-test "set-union - First Set Empty"
+    '(() (1 2))
+    '(1 2)
+    (set-union '() '(1 2))
+)
+
+(run-test "set-union - Second Set Empty"
+    '((1 2) ())
+    '(1 2)
+    (set-union '(1 2) '())
+)
+
+(run-test "set-union - Both Sets Empty"
+    '(() ())
+    NIL
+    (set-union '() '())
+)
+
+(run-test "set-union - Identical Sets"
+    '((1 2 3) (1 2 3))
+    '(1 2 3)
+    (set-union '(1 2 3) '(1 2 3))
+)
+
+;; 3.c: set-intersection - Tests (6 total)
+(run-test "set-intersection - Overlapping Sets"
+    '((1 2 3) (2 4 3))
+    '(2 3)
+    (set-intersection '(1 2 3) '(2 4 3))
+)
+
+(run-test "set-intersection - No Common Elements"
+    '((1 2) (3 4))
+    NIL
+    (set-intersection '(1 2) '(3 4))
+)
+
+(run-test "set-intersection - First Set Empty"
+    '(() (1 2))
+    NIL
+    (set-intersection '() '(1 2))
+)
+
+(run-test "set-intersection - Second Set Empty"
+    '((1 2) ())
+    NIL
+    (set-intersection '(1 2) '())
+)
+
+(run-test "set-intersection - Identical Sets"
+    '((1 2 3) (1 2 3))
+    '(1 2 3)
+    (set-intersection '(1 2 3) '(1 2 3))
+)
+
+(run-test "set-intersection - Preserve First Set Order"
+    '((3 1 2) (1 3 4))
+    '(3 1)
+    (set-intersection '(3 1 2) '(1 3 4))
+)
+
+;; 3.d: set-diff - Tests (6 total)
+(run-test "set-diff - Partial Difference"
+    '((1 2 3) (2 4))
+    '(1 3)
+    (set-diff '(1 2 3) '(2 4))
+)
+
+(run-test "set-diff - Identical Sets"
+    '((1 2) (1 2))
+    NIL
+    (set-diff '(1 2) '(1 2))
+)
+
+(run-test "set-diff - No Common Elements"
+    '((1 2) (3 4))
+    '(1 2)
+    (set-diff '(1 2) '(3 4))
+)
+
+(run-test "set-diff - First Set Empty"
+    '(() (1 2))
+    NIL
+    (set-diff '() '(1 2))
+)
+
+(run-test "set-diff - Second Set Empty"
+    '((1 2) ())
+    '(1 2)
+    (set-diff '(1 2) '())
+)
+
+(run-test "set-diff - Preserve First Set Order"
+    '((4 1 2 3) (1 3))
+    '(4 2)
+    (set-diff '(4 1 2 3) '(1 3))
+)
+
+;; 3.e: set-symmetric-diff - Tests (6 total)
+(run-test "set-symmetric-diff - Partial Overlap"
+    '((1 2 3) (2 4))
+    '(1 3 4)
+    (set-symmetric-diff '(1 2 3) '(2 4))
+)
+
+(run-test "set-symmetric-diff - Identical Sets"
+    '((1 2) (1 2))
+    NIL
+    (set-symmetric-diff '(1 2) '(1 2))
+)
+
+(run-test "set-symmetric-diff - No Common Elements"
+    '((1 2) (3 4))
+    '(1 2 3 4)
+    (set-symmetric-diff '(1 2) '(3 4))
+)
+
+(run-test "set-symmetric-diff - First Set Empty"
+    '(() (1 2))
+    '(1 2)
+    (set-symmetric-diff '() '(1 2))
+)
+
+(run-test "set-symmetric-diff - Second Set Empty"
+    '((1 2) ())
+    '(1 2)
+    (set-symmetric-diff '(1 2) '())
+)
+
+(run-test "set-symmetric-diff - Preserve Required Order"
+    '((3 1 2) (2 4 5))
+    '(3 1 4 5)
+    (set-symmetric-diff '(3 1 2) '(2 4 5))
+)
+
 ;;; 4. BOOLEAN LOGIC
 
 (FORMAT t "~%~a~%" "========== BOOLEAN LOGIC TESTS ==========")
