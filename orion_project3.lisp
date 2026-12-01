@@ -26,7 +26,7 @@
 
             (append-helper (lst item)
                 (COND
-                    ((null lst) (list item))
+                    ((null lst) (LIST item))
                     (T (CONS (CAR lst)
                     (append-helper (CDR lst) item)))
                 )
