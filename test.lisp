@@ -1,6 +1,12 @@
 ;;; Load Project Functions
 (LOAD "orion_project3.lisp")
 
+(DEFparameter students
+  '((101 (1 85) (2 90) (3 78))
+    (102 (1 92) (3 88))
+    (103 (2 75) (3 95))
+    (104 (1 80) (2 85))))
+
 ;;; Test helper function
 (DEFUN run-test (name input expected actual)
     (FORMAT t "~%Test: ~A~%" name)

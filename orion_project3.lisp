@@ -44,7 +44,7 @@
         ((null set-1) NIL)
         ((set-member set-2 (CAR set-1))
             (CONS (CAR set-1)
-                (set-intersection (CDR set-1) set-2)
+                (set-intersection (CDR set-1) set-2))
         )
 
         (T 
@@ -59,28 +59,22 @@
 
 ;; 3.d: set-diff
 (DEFUN set-diff (set-1 set-2)
-    (COND 
-        ((null set-1) NIL)
-        ((NOT (set-member set-2(CAR set-1))
-            (CONS (CAR set-1)
-                (set-diff (CDR set-1) set-2)
-            )
-        ))
-
-        (T 
-        (set-diff (CDR set-1) set-2)
-        )
+    (COND
+        ((NULL set-1) NIL)
+        ((NOT (set-member set-2 (CAR set-1)))
+         (CONS (CAR set-1)
+               (set-diff (CDR set-1) set-2)))
+        (T
+         (set-diff (CDR set-1) set-2))
     )
 )
+
 
 ;; 3.e: set-symmetric-diff
 (DEFUN set-symmetric-diff (set-1 set-2)
-
-    (set-union 
-        (set-diff set-1 set-2)
-        (set-diff set-1 set-2)
-    )
-)
+  (set-union
+    (set-diff set-1 set-2)
+    (set-diff set-2 set-1)))
 
 ;;; 4. BOOLEAN LOGIC
 
@@ -349,7 +343,7 @@
                  (+ (SECOND (CAR courses))
                     (sum-grades (CDR courses))))))
       (LET ((courses (find-courses students)))
-        (/ (sum-grades courses) (LENGTH courses))))
+        (/ (sum-grades courses) (LENGTH courses)))))
 
 
 
@@ -360,6 +354,4 @@
     (set-intersection
         (get-student-courses students student-1)
         (get-student-courses students student-2))
-)
-
 )
