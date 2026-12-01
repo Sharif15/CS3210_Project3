@@ -13,6 +13,58 @@
                 "FAIL"))
 )
 
+;;; 3. SET OPERATIONS
+
+(FORMAT T "~%~a~%" "========== SET OPERATIONS TESTS ==========")
+
+;; 3.a: set-member - Tests (6 total)
+
+(run-test "set-member - Element Exists"
+    '((1 2 3) 2)
+    T
+    (set-member '(1 2 3) 2)
+)
+
+(run-test "set-member - Element Does Not Exists"
+    '((1 2 3) 5)
+    NIL
+    (set-member '(1 2 3) 5)
+)
+
+(run-test "set-member - Empty Set"
+    '(() 1)
+    NIL
+    (set-member '() 1)
+)
+
+(run-test "set-member - First Element"
+    '((1 2 3) 1)
+    T
+    (set-member '(1 2 3) 1)
+)
+
+(run-test "set-member - Last Element"
+    '((1 2 3) 3)
+    T
+    (set-member '(1 2 3) 3)
+)
+
+(run-test "set-member - Single Element"
+    '((5) 5)
+    T
+    (set-member '(5) 5)
+)
+
+
+
+;; 3.b: set-union - Tests ()
+
+;; 3.c: set-intersection - Tests ()
+
+;; 3.d: set-diff - Tests ()
+
+;; 3.e: set-symmetric-diff - Tests ()
+
 ;;; 4. BOOLEAN LOGIC
 
 (FORMAT t "~%~a~%" "========== BOOLEAN LOGIC TESTS ==========")
