@@ -1,3 +1,87 @@
+;;; 3. SET OPERATIONS
+
+;; 3.a: set-member
+(DEFUN set-member (set item)
+    (COND
+        ((null set) NIL)
+        ((EQUAL (CAR set) item) T)
+        (T (set-member (CDR set) item))
+    )
+)
+
+;; 3.b: set-union
+(DEFUN set-union (set-1 set-2)
+    (LABELS 
+        ((add-elements (remaining result)
+            (COND
+                ((null remaining) result)
+                ((set-member result (CAR remaining)) (add-elements (CDR remaining) result))
+                
+                (T
+                    (add-elements(CDR remaining)
+                        (append-helper result (CAR remaining))
+                    )
+                )
+            ))
+
+            (append-helper (lst item)
+                (COND
+                    ((null lst) (list item))
+                    (T (CONS (CAR lst)
+                    (append-helper (CDR lst) item)))
+                )
+            )
+        )
+
+        (add-elements set-2 set-1)
+  )
+)
+
+
+;; 3.c: set-intersection
+(DEFUN set-intersection (set-1 set-2)
+    (COND 
+        ((null set-1) NIL)
+        ((set-member set-2 (CAR set-1))
+            (CONS (CAR set-1))
+                (set-intersection (CDR set-1) set-2)
+        )
+
+        (T 
+        
+            (set-intersection (CDR set-1) set-2)
+
+        )
+    
+    )
+
+)
+
+;; 3.d: set-diff
+(DEFUN set-diff (set-1 set-2)
+    (COND 
+        ((null set-1) NIL)
+        ((NOT (set-member set-2(CAR set-1))
+            (CONS (CAR set-1)
+                (set-diff (CDR set-1) set-2)
+            )
+        ))
+
+        (T 
+        (set-diff (CDR set-1) set-2)
+        )
+    )
+)
+
+;; 3.e: set-symmetric-diff
+(DEFUN set-symmetric-diff (set-1 set-2)
+
+    (set-union 
+        (set-diff set-1 set-2)
+        (set-diff set-1 set-2)
+    )
+)
+
 ;;; 4. BOOLEAN LOGIC
 
 ;; 4.a: boolean-xor
